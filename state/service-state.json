@@ -1,0 +1,93 @@
+{
+  "updatedAt": 1796944534575,
+  "services": {
+    "mordas-website": {
+      "state": "operational",
+      "since": 1796944534575,
+      "reason": "ok",
+      "lastCheckedAt": 1796944534575,
+      "latencyMs": 726,
+      "failingSince": null
+    },
+    "actnorth-website": {
+      "state": "operational",
+      "since": 1796944534575,
+      "reason": "ok",
+      "lastCheckedAt": 1796944534575,
+      "latencyMs": 605,
+      "failingSince": null
+    },
+    "actnorth-platform": {
+      "state": "operational",
+      "since": 1796944534575,
+      "reason": "ok",
+      "lastCheckedAt": 1796944534575,
+      "latencyMs": 223,
+      "failingSince": null
+    },
+    "mordas-lab": {
+      "state": "operational",
+      "since": 1796944534575,
+      "reason": "ok",
+      "lastCheckedAt": 1796944534575,
+      "latencyMs": 395,
+      "failingSince": null
+    },
+    "mordas-docs": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    },
+    "savivaldapro": {
+      "state": "operational",
+      "since": 1796944534575,
+      "reason": "ok",
+      "lastCheckedAt": 1796944534575,
+      "latencyMs": 387,
+      "failingSince": null
+    },
+    "mordas-public-api": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    },
+    "actnorth-authentication": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    },
+    "actnorth-intelligence-engine": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    },
+    "actnorth-organization-memory": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    },
+    "actnorth-integrations": {
+      "state": "not_monitored",
+      "since": 1796944534575,
+      "reason": "not_connected",
+      "lastCheckedAt": null,
+      "latencyMs": null,
+      "failingSince": null
+    }
+  }
+}
