@@ -1,0 +1,45 @@
+# Išorinė stebėsena: kas 5 min GitHub paleidžia patikras iš savo serverių (ne iš stebimų sistemų).
+# Rezultatai -> šaka `data`; viešas API ir RSS -> šaka `gh-pages` (jas pateikia GitHub Pages).
+name: probe
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: status-probe
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+          fetch-depth: 50
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Patikros, būsenos, incidentai, publikavimas
+        env:
+          ROOT: ${{ github.workspace }}
+          GH_TOKEN: ${{ github.token }}
+          VANTAGE: github-actions
+          STATUS_BASE_URL: https://status.mordas.lt
+        run: bash code/ci/probe.sh

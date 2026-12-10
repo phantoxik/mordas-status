@@ -1,0 +1,58 @@
+# Svetainės kompiliavimas. Vyksta pasikeitus kodui arba kai atsiranda naujas incidentas (paleidžia probe.yml).
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "registry/**"
+      - "engine/**"
+      - "ci/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.ts"
+      - "tsconfig.json"
+      - "postcss.config.mjs"
+  workflow_dispatch:
+
+concurrency:
+  group: status-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: code/package-lock.json
+      - name: Testai
+        working-directory: code
+        run: npm ci --no-audit --no-fund && npm test
+      - name: Kompiliavimas ir įkėlimas
+        env:
+          ROOT: ${{ github.workspace }}
+          STATUS_BASE_URL: https://status.mordas.lt
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          NEXT_PUBLIC_SUBSCRIBE_API: ${{ vars.SUBSCRIBE_API }}
+        run: bash code/ci/site.sh

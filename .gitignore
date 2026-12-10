@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+*.zip
+.env*
+next-env.d.ts
+*.tsbuildinfo
+# Vykdymo duomenys gyvena šakoje "data", ne šakoje main
+data/
+# Vidiniai dokumentai (CORE, hostingo, steigėjo sprendimų detalės) – nekeliami į viešą saugyklą
+docs/
+# sugeneruotas viešas API ir RSS (kuriama komanda `npm run publish-data`)
+public/api/
+public/feed.xml
+public/lt/feed.xml

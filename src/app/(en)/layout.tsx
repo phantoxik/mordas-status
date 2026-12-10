@@ -1,0 +1,16 @@
+import type { Metadata, Viewport } from "next";
+import { SiteShell } from "@/components/SiteShell";
+import { site } from "@/content/site";
+import { interLatin } from "@/lib/font";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  applicationName: "MORDAS Status",
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = { themeColor: "#020204" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <SiteShell locale="en" fontClass={interLatin.variable}>{children}</SiteShell>;
+}

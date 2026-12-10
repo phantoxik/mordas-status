@@ -1,0 +1,28 @@
+# Kartą per savaitę suspaudžia gh-pages istoriją (matavimų istorija išlieka šakoje data).
+name: compact
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 1
+      - name: Suspaudimas
+        env:
+          ROOT: ${{ github.workspace }}
+        run: bash code/ci/compact.sh

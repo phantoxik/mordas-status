@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "groups": [
+    { "id": "mordas", "name": { "en": "MORDAS", "lt": "MORDAS" } },
+    { "id": "actnorth", "name": { "en": "ACTNORTH", "lt": "ACTNORTH" } },
+    { "id": "products", "name": { "en": "Products", "lt": "Produktai" } }
+  ],
+  "services": [
+    {
+      "id": "mordas-website",
+      "group": "mordas",
+      "name": { "en": "MORDAS Website", "lt": "MORDAS svetainė" },
+      "description": { "en": "Company website mordas.lt", "lt": "Įmonės svetainė mordas.lt" },
+      "publicUrl": "https://mordas.lt",
+      "monitored": true,
+      "dependsOn": ["shared-web-host"],
+      "probe": {
+        "interval": 300,
+        "checks": [
+          { "id": "https", "type": "http", "url": "https://mordas.lt/", "expectStatus": [200], "timeoutMs": 10000, "degradedMs": 3000, "impact": "major" },
+          { "id": "tls", "type": "tls", "host": "mordas.lt", "warnDays": 14, "impact": "advisory" }
+        ]
+      }
+    },
+    {
+      "id": "actnorth-website",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Website", "lt": "ACTNORTH svetainė" },
+      "description": { "en": "Public website actnorth.com", "lt": "Vieša svetainė actnorth.com" },
+      "publicUrl": "https://actnorth.com",
+      "monitored": true,
+      "dependsOn": ["shared-web-host"],
+      "probe": {
+        "interval": 300,
+        "checks": [
+          { "id": "https", "type": "http", "url": "https://actnorth.com/", "expectStatus": [200], "timeoutMs": 10000, "degradedMs": 3000, "impact": "major" },
+          { "id": "tls", "type": "tls", "host": "actnorth.com", "warnDays": 14, "impact": "advisory" }
+        ]
+      }
+    },
+    {
+      "id": "actnorth-platform",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Platform", "lt": "ACTNORTH platforma" },
+      "description": { "en": "Application at app.actnorth.com", "lt": "Programa app.actnorth.com" },
+      "publicUrl": "https://app.actnorth.com",
+      "monitored": true,
+      "dependsOn": ["shared-web-host"],
+      "probe": {
+        "interval": 300,
+        "checks": [
+          { "id": "https", "type": "http", "url": "https://app.actnorth.com/", "expectStatus": [200], "timeoutMs": 10000, "degradedMs": 3000, "impact": "major" },
+          { "id": "tls", "type": "tls", "host": "app.actnorth.com", "warnDays": 14, "impact": "advisory" }
+        ]
+      }
+    },
+    {
+      "id": "mordas-lab",
+      "group": "mordas",
+      "name": { "en": "MORDAS Lab", "lt": "MORDAS Lab" },
+      "description": { "en": "Product laboratory lab.mordas.lt", "lt": "Produktų laboratorija lab.mordas.lt" },
+      "publicUrl": "https://lab.mordas.lt",
+      "monitored": true,
+      "dependsOn": ["shared-web-host"],
+      "probe": {
+        "interval": 300,
+        "checks": [
+          { "id": "https", "type": "http", "url": "https://lab.mordas.lt/", "expectStatus": [200], "timeoutMs": 10000, "degradedMs": 3000, "impact": "major" },
+          { "id": "tls", "type": "tls", "host": "lab.mordas.lt", "warnDays": 14, "impact": "advisory" }
+        ]
+      }
+    },
+    {
+      "id": "mordas-docs",
+      "group": "mordas",
+      "name": { "en": "MORDAS Docs", "lt": "MORDAS dokumentacija" },
+      "description": { "en": "Documentation at docs.mordas.lt", "lt": "Dokumentacija docs.mordas.lt" },
+      "monitored": false
+    },
+    {
+      "id": "savivaldapro",
+      "group": "products",
+      "name": { "en": "SavivaldaPro", "lt": "SavivaldaPro" },
+      "description": { "en": "Public sector platform savivaldapro.lt", "lt": "Viešojo sektoriaus platforma savivaldapro.lt" },
+      "publicUrl": "https://savivaldapro.lt",
+      "monitored": true,
+      "dependsOn": ["shared-web-host"],
+      "probe": {
+        "interval": 300,
+        "checks": [
+          { "id": "https", "type": "http", "url": "https://savivaldapro.lt/", "expectStatus": [200], "timeoutMs": 10000, "degradedMs": 3000, "impact": "major" },
+          { "id": "tls", "type": "tls", "host": "savivaldapro.lt", "warnDays": 14, "impact": "advisory" }
+        ]
+      }
+    },
+    {
+      "id": "mordas-public-api",
+      "group": "mordas",
+      "name": { "en": "MORDAS Public API", "lt": "MORDAS viešoji API" },
+      "description": { "en": "Public programming interface", "lt": "Vieša programavimo sąsaja" },
+      "monitored": false
+    },
+    {
+      "id": "actnorth-authentication",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Authentication", "lt": "ACTNORTH autentifikacija" },
+      "description": { "en": "Sign-in and access", "lt": "Prisijungimas ir prieiga" },
+      "monitored": false
+    },
+    {
+      "id": "actnorth-intelligence-engine",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Intelligence Engine", "lt": "ACTNORTH intelekto variklis" },
+      "description": { "en": "AI model gateway", "lt": "AI modelių prieiga" },
+      "monitored": false
+    },
+    {
+      "id": "actnorth-organization-memory",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Organization Memory", "lt": "ACTNORTH organizacijos atmintis" },
+      "description": { "en": "Organisation knowledge store", "lt": "Organizacijos žinių saugykla" },
+      "monitored": false
+    },
+    {
+      "id": "actnorth-integrations",
+      "group": "actnorth",
+      "name": { "en": "ACTNORTH Integrations", "lt": "ACTNORTH integracijos" },
+      "description": { "en": "Connections to external systems", "lt": "Ryšiai su išorinėmis sistemomis" },
+      "monitored": false
+    }
+  ]
+}
