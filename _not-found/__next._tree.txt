@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/3y63sdi5g18am.css","style"]
+:HL["/logo/mordas-zodinis-tamsiam.svg","image"]
+:HL["/logo/mordas-simbolis.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"Cc4Lkn0iSU3lM8IKvXF2S","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

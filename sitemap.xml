@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://status.mordas.lt/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>hourly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/lt/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>hourly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/history/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/history/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/history/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/lt/history/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/history/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/history/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/subscribe/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/subscribe/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/subscribe/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/lt/subscribe/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/subscribe/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/subscribe/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/methodology/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/methodology/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/methodology/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/lt/methodology/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/methodology/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/methodology/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/privacy/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/privacy/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://status.mordas.lt/lt/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://status.mordas.lt/privacy/" />
+<xhtml:link rel="alternate" hreflang="lt" href="https://status.mordas.lt/lt/privacy/" />
+<lastmod>2026-12-10T22:41:13.076Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+</urlset>

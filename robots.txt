@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+Sitemap: https://status.mordas.lt/sitemap.xml

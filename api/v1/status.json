@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T22:39:11.599Z",
+  "staleAfterSec": 900,
+  "overall": "operational",
+  "notMonitoredCount": 6,
+  "vantages": [
+    {
+      "id": "local",
+      "lastRunAt": "2026-12-10T22:37:10.388Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "mordas",
+      "name": {
+        "en": "MORDAS",
+        "lt": "MORDAS"
+      },
+      "services": [
+        "mordas-website",
+        "mordas-lab",
+        "mordas-docs",
+        "mordas-public-api"
+      ]
+    },
+    {
+      "id": "actnorth",
+      "name": {
+        "en": "ACTNORTH",
+        "lt": "ACTNORTH"
+      },
+      "services": [
+        "actnorth-website",
+        "actnorth-platform",
+        "actnorth-authentication",
+        "actnorth-intelligence-engine",
+        "actnorth-organization-memory",
+        "actnorth-integrations"
+      ]
+    },
+    {
+      "id": "products",
+      "name": {
+        "en": "Products",
+        "lt": "Produktai"
+      },
+      "services": [
+        "savivaldapro"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "mordas-website",
+      "group": "mordas",
+      "name": {
+        "en": "MORDAS Website",
+        "lt": "MORDAS svetainė"
+      },
+      "description": {
+        "en": "Company website mordas.lt",
+        "lt": "Įmonės svetainė mordas.lt"
+      },
+      "url": "https://mordas.lt",
+      "state": "operational",
+      "stateName": {
+        "en": "Operational",
+        "lt": "Veikia"
+      },
+      "lastCheckedAt": "2026-12-10T22:37:10.388Z",
+      "staleAfterSec": 960,
+      "latencyMs": 445,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-website",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Website",
+        "lt": "ACTNORTH svetainė"
+      },
+      "description": {
+        "en": "Public website actnorth.com",
+        "lt": "Vieša svetainė actnorth.com"
+      },
+      "url": "https://actnorth.com",
+      "state": "operational",
+      "stateName": {
+        "en": "Operational",
+        "lt": "Veikia"
+      },
+      "lastCheckedAt": "2026-12-10T22:37:10.388Z",
+      "staleAfterSec": 960,
+      "latencyMs": 251,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-platform",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Platform",
+        "lt": "ACTNORTH platforma"
+      },
+      "description": {
+        "en": "Application at app.actnorth.com",
+        "lt": "Programa app.actnorth.com"
+      },
+      "url": "https://app.actnorth.com",
+      "state": "operational",
+      "stateName": {
+        "en": "Operational",
+        "lt": "Veikia"
+      },
+      "lastCheckedAt": "2026-12-10T22:37:10.388Z",
+      "staleAfterSec": 960,
+      "latencyMs": 131,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "mordas-lab",
+      "group": "mordas",
+      "name": {
+        "en": "MORDAS Lab",
+        "lt": "MORDAS Lab"
+      },
+      "description": {
+        "en": "Product laboratory lab.mordas.lt",
+        "lt": "Produktų laboratorija lab.mordas.lt"
+      },
+      "url": "https://lab.mordas.lt",
+      "state": "operational",
+      "stateName": {
+        "en": "Operational",
+        "lt": "Veikia"
+      },
+      "lastCheckedAt": "2026-12-10T22:37:10.388Z",
+      "staleAfterSec": 960,
+      "latencyMs": 164,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "mordas-docs",
+      "group": "mordas",
+      "name": {
+        "en": "MORDAS Docs",
+        "lt": "MORDAS dokumentacija"
+      },
+      "description": {
+        "en": "Documentation at docs.mordas.lt",
+        "lt": "Dokumentacija docs.mordas.lt"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "savivaldapro",
+      "group": "products",
+      "name": {
+        "en": "SavivaldaPro",
+        "lt": "SavivaldaPro"
+      },
+      "description": {
+        "en": "Public sector platform savivaldapro.lt",
+        "lt": "Viešojo sektoriaus platforma savivaldapro.lt"
+      },
+      "url": "https://savivaldapro.lt",
+      "state": "operational",
+      "stateName": {
+        "en": "Operational",
+        "lt": "Veikia"
+      },
+      "lastCheckedAt": "2026-12-10T22:37:10.388Z",
+      "staleAfterSec": 960,
+      "latencyMs": 142,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "mordas-public-api",
+      "group": "mordas",
+      "name": {
+        "en": "MORDAS Public API",
+        "lt": "MORDAS viešoji API"
+      },
+      "description": {
+        "en": "Public programming interface",
+        "lt": "Vieša programavimo sąsaja"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-authentication",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Authentication",
+        "lt": "ACTNORTH autentifikacija"
+      },
+      "description": {
+        "en": "Sign-in and access",
+        "lt": "Prisijungimas ir prieiga"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-intelligence-engine",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Intelligence Engine",
+        "lt": "ACTNORTH intelekto variklis"
+      },
+      "description": {
+        "en": "AI model gateway",
+        "lt": "AI modelių prieiga"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-organization-memory",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Organization Memory",
+        "lt": "ACTNORTH organizacijos atmintis"
+      },
+      "description": {
+        "en": "Organisation knowledge store",
+        "lt": "Organizacijos žinių saugykla"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    },
+    {
+      "id": "actnorth-integrations",
+      "group": "actnorth",
+      "name": {
+        "en": "ACTNORTH Integrations",
+        "lt": "ACTNORTH integracijos"
+      },
+      "description": {
+        "en": "Connections to external systems",
+        "lt": "Ryšiai su išorinėmis sistemomis"
+      },
+      "url": null,
+      "state": "not_monitored",
+      "stateName": {
+        "en": "Not Monitored",
+        "lt": "Nestebima"
+      },
+      "lastCheckedAt": null,
+      "staleAfterSec": null,
+      "latencyMs": null,
+      "uptime90": null,
+      "uptimeSince": null,
+      "coveredDays": 0
+    }
+  ],
+  "activeIncidents": [],
+  "activeMaintenance": [],
+  "upcomingMaintenance": []
+}
