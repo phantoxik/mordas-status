@@ -59,3 +59,15 @@ export function incidentTitle(merged, nameOf) {
   const verbLt = imp === "degraded" ? "Sulėtėjęs veikimas" : imp === "partial_outage" ? "Dalinis sutrikimas" : "Paslaugos sutrikimas";
   return { en: `${verbEn}: ${n.en}`, lt: `${verbLt}: ${n.lt}` };
 }
+
+/** Bendros būsenos antraštė (tas pats žodynas kaip svetainėje). */
+export const OVERALL_TEXT = {
+  operational: { en: "All systems operational", lt: "Visos sistemos veikia" },
+  unknown_some: { en: "Some systems have an unknown status", lt: "Kai kurių sistemų būsena nežinoma" },
+  unknown: { en: "Status unknown", lt: "Būsena nežinoma" },
+  degraded: { en: "Some systems are slower than usual", lt: "Kai kurios sistemos veikia lėčiau" },
+  partial_outage: { en: "Partial outage", lt: "Dalinis sutrikimas" },
+  major_outage: { en: "Major outage", lt: "Didelis sutrikimas" },
+  maintenance: { en: "Planned maintenance in progress", lt: "Vyksta planuota priežiūra" },
+  not_monitored: { en: "Monitoring is not connected yet", lt: "Stebėsena dar neprijungta" },
+};

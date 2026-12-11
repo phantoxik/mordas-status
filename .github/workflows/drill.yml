@@ -1,0 +1,21 @@
+# Visos grandinės bandymas GitHub aplinkoje: dirbtinis sutrikimas ir atkūrimas su tikru tinklu, laikinuose aplankuose.
+# Viešų duomenų, šakų ar svetainės neliečia (tik skaitymo teisės).
+name: drill
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sutrikimo ir atkūrimo bandymas
+        run: node engine/cli.mjs drill

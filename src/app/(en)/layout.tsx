@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: "MORDAS Status",
   formatDetection: { telephone: false, email: false, address: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
 };
 
 export const viewport: Viewport = { themeColor: "#020204" };

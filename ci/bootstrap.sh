@@ -38,7 +38,7 @@ touch "$D/incidents/.gitkeep" "$D/maintenance/.gitkeep"
 ( cd "$D"; git add -A; git_id commit -q -m "data: pradinė šaka"; git remote add origin "$REMOTE"; git push -q origin data )
 
 # 3) gh-pages: pirminė svetainė (pagal dar tuščius duomenis: viskas Unknown, o ne žalia)
-( cd "$PROJECT"; npm ci --no-audit --no-fund; STATUS_DATA_DIR="$D" npm run build )
+( cd "$PROJECT"; [ -d node_modules ] || npm ci --no-audit --no-fund; STATUS_DATA_DIR="$D" npm run build )
 S="$TMP/site"
 git init -q -b gh-pages "$S"
 git -C "$S" config core.autocrlf false

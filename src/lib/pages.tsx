@@ -5,7 +5,7 @@ import { getDict } from "@/content/i18n";
 import { altPaths, incidentPath, locales, pagePath, site, type Locale, type PageKey } from "@/content/site";
 
 const TITLES: Record<PageKey, (d: ReturnType<typeof getDict>) => { title: string; description: string }> = {
-  home: (d) => ({ title: `${site.name} – ${d.home.eyebrow.split("·")[1]?.trim() ?? "Status"}`, description: d.home.lead }),
+  home: (d) => ({ title: d.meta.homeTitle, description: d.meta.homeDescription }),
   history: (d) => ({ title: `${d.history.title} – ${site.name}`, description: d.history.lead }),
   subscribe: (d) => ({ title: `${d.subscribe.title} – ${site.name}`, description: d.subscribe.lead }),
   methodology: (d) => ({ title: `${d.methodology.title} – ${site.name}`, description: d.methodology.lead }),
@@ -22,7 +22,10 @@ export function pageMetadata(locale: Locale, key: PageKey): Metadata {
     alternates: {
       canonical: `${site.url}${pagePath(locale, key)}`,
       languages: { en: `${site.url}${alt.en}`, lt: `${site.url}${alt.lt}`, "x-default": `${site.url}${alt.en}` },
-      types: { "application/rss+xml": `${site.url}${locale === "lt" ? "/lt" : ""}/feed.xml` },
+      types: {
+        "application/rss+xml": `${site.url}${locale === "lt" ? "/lt" : ""}/feed.xml`,
+        ...(key === "home" ? { "application/json": `${site.url}/api/v1/status.json`, "text/plain": `${site.url}${locale === "lt" ? "/lt" : ""}/status.txt` } : {}),
+      },
     },
     openGraph: { type: "website", url: `${site.url}${pagePath(locale, key)}`, siteName: "MORDAS", locale: d.ogLocale, title, description, images: [{ url: "/og.png", width: 1200, height: 630, alt: "MORDAS Status" }] },
     twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },

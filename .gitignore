@@ -13,3 +13,5 @@ docs/
 public/api/
 public/feed.xml
 public/lt/feed.xml
+public/status.txt
+public/lt/status.txt

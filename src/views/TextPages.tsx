@@ -1,8 +1,27 @@
+import { JsonLd } from "@/components/JsonLd";
 import { Container, Dot, eyebrowClass, glassClass } from "@/components/ui";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { TokenAction } from "@/components/TokenAction";
 import { getDict } from "@/content/i18n";
-import { site, type Locale } from "@/content/site";
+import { pagePath, site, type Locale, type PageKey } from "@/content/site";
+
+/** Duonos trupiniai (BreadcrumbList) vidiniams puslapiams: Status > Puslapis. */
+function Crumbs({ locale, page, name }: { locale: Locale; page: PageKey; name: string }) {
+  const d = getDict(locale);
+  return (
+    <JsonLd
+      graph={[
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: d.nav.status, item: `${site.url}${pagePath(locale, "home")}` },
+            { "@type": "ListItem", position: 2, name, item: `${site.url}${pagePath(locale, page)}` },
+          ],
+        },
+      ]}
+    />
+  );
+}
 
 function Head({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?: string }) {
   return (
@@ -29,6 +48,7 @@ export function SubscribeView({ locale }: { locale: Locale }) {
   const d = getDict(locale);
   return (
     <>
+      <Crumbs locale={locale} page="subscribe" name={d.subscribe.title} />
       <Head eyebrow={d.home.eyebrow} title={d.subscribe.title} lead={d.subscribe.lead} />
       <Container className="pb-20">
         <div className={`${glassClass} max-w-2xl p-6 sm:p-9`}>
@@ -70,6 +90,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
   const d = getDict(locale);
   return (
     <>
+      <Crumbs locale={locale} page="methodology" name={d.methodology.title} />
       <Head eyebrow={d.home.eyebrow} title={d.methodology.title} lead={d.methodology.lead} />
       <Container className="pb-20">
         <Sections items={d.methodology.sections} />
@@ -82,6 +103,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
   const d = getDict(locale);
   return (
     <>
+      <Crumbs locale={locale} page="privacy" name={d.privacy.title} />
       <Head title={d.privacy.title} lead={d.privacy.lead} />
       <Container className="pb-20">
         <Sections items={d.privacy.sections} />

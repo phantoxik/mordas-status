@@ -2,6 +2,7 @@
 // MORDAS STATUS variklio komandos.
 //   node engine/cli.mjs run [--vantage local] [--no-deliver]   vienas ciklas: patikros -> būsenos -> incidentai -> viešas API
 //   node engine/cli.mjs publish                                  viešas API iš išsaugotų duomenų (be tinklo)
+//   node engine/cli.mjs drill                                    visos grandinės bandymas (tikras tinklas, laikinas aplankas)
 //   node engine/cli.mjs guard [out]                             nepraleidžia rezultato su simuliuotais duomenimis
 //   node engine/cli.mjs validate                                 registro ir priežiūros įrašų patikra
 //   node engine/cli.mjs audit-verify                             audito grandinės patikra
@@ -14,6 +15,7 @@ import { loadRegistry } from "./lib/registry.mjs";
 import { publishAll, runCycle } from "./lib/cycle.mjs";
 import { verifyAudit } from "./lib/audit.mjs";
 import { loadMaintenance, validateMaintenance } from "./lib/maintenance.mjs";
+import { runDrill } from "./lib/drill.mjs";
 import { sleep } from "./lib/util.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,6 +49,9 @@ if (cmd === "run") {
 } else if (cmd === "publish") {
   const pub = await publishAll({ dataDir, outDir, registry, baseUrl, now: Date.now(), simulated: process.env.STATUS_SIMULATED === "1" });
   console.log(`Viešas API sugeneruotas: ${outDir}\\api\\v1 (overall: ${pub.status.overall}, paslaugų: ${pub.status.services.length})`);
+} else if (cmd === "drill") {
+  const r = await runDrill();
+  process.exit(r.ok ? 0 : 1);
 } else if (cmd === "guard") {
   // Surinktas rezultatas (out/) negali turėti simuliuotų duomenų. Naudojama po `next build`.
   const dir = resolve(args[1] ?? join(root, "out"));
@@ -64,6 +69,6 @@ if (cmd === "run") {
   console.log(r.ok ? `Audito grandinė tvarkinga (${r.count} įrašų).` : `AUDITO GRANDINĖ SUGADINTA ties įrašu ${r.brokenAt}.`);
   process.exit(r.ok ? 0 : 1);
 } else {
-  console.log("Komandos: run | watch | publish | guard | validate | audit-verify");
+  console.log("Komandos: run | watch | publish | drill | guard | validate | audit-verify");
   process.exit(cmd ? 1 : 0);
 }

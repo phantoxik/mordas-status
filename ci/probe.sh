@@ -24,6 +24,8 @@ mkdir -p "$ROOT/site/api/v1" "$ROOT/site/lt"
 cp "$ROOT"/publish/api/v1/*.json "$ROOT/site/api/v1/"
 cp "$ROOT/publish/feed.xml" "$ROOT/site/feed.xml"
 cp "$ROOT/publish/lt/feed.xml" "$ROOT/site/lt/feed.xml"
+cp "$ROOT/publish/status.txt" "$ROOT/site/status.txt"
+cp "$ROOT/publish/lt/status.txt" "$ROOT/site/lt/status.txt"
 commit_push "$ROOT/site" gh-pages "status $(date -u +%Y-%m-%dT%H:%MZ)"
 
 # 4) atsirado naujas incidentas -> perkompiliuojame svetainę, kad egzistuotų jo puslapis

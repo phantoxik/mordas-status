@@ -247,3 +247,24 @@ test("sugadinti žmonių failai nesugadina ciklo; netinkamas matomumas = vidinis
     await o.cleanup();
   }
 });
+
+test("publikavimas be naujų patikrų negali pateikti senos būsenos kaip šviežios (status.json ir status.txt)", async () => {
+  const a = await tmp();
+  const o = await tmp();
+  const ctx = { dir: a.dir, out: o.dir };
+  try {
+    for (let i = 0; i < 6; i++) await cycle(ctx, i);
+    // praeina 30 min be patikrų ir be processState – tik perpublikuojama iš išsaugotos būsenos
+    const later = T0 + 5 * STEP + 30 * 60 * 1000;
+    const pub = await publishAll({ dataDir: ctx.dir, outDir: ctx.out, registry, baseUrl: BASE, now: later });
+    assert.equal(pub.status.overall, "unknown");
+    for (const s of monitored) assert.equal(pub.status.services.find((x) => x.id === s.id).state, "unknown");
+    const txt = await readFile(join(ctx.out, "status.txt"), "utf8");
+    assert.match(txt, /Overall: Status unknown/);
+    assert.match(txt, /treat every status below as UNKNOWN/);
+    assert.ok(!/Overall: All systems operational/.test(txt));
+  } finally {
+    await a.cleanup();
+    await o.cleanup();
+  }
+});

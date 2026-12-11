@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { overallState, IMPACT_RANK } from "./states.mjs";
 import { staleAfterMs } from "./evaluate.mjs";
-import { INCIDENT_STATUS_NAME, STATE_NAME, autoUpdateText, incidentTitle } from "./texts.mjs";
+import { INCIDENT_STATUS_NAME, OVERALL_TEXT, STATE_NAME, autoUpdateText, incidentTitle } from "./texts.mjs";
 import { manualFloor, mergeIncident } from "./incidents.mjs";
 import { maintenanceStatus } from "./maintenance.mjs";
 import { iso, writeJson, writeText } from "./util.mjs";
@@ -66,6 +66,8 @@ export function buildPublic({ registry, states, history, incidents, maintenance,
   const services = registry.services.map((s) => {
     const st = states[s.id] ?? { state: s.monitored ? "unknown" : "not_monitored", reason: s.monitored ? "no_data" : "not_connected" };
     let state = st.state;
+    // Paskutinis saugiklis: jei išsaugota būsena sena (patikros nevyko), niekada neskelbiame jos kaip šviežios.
+    if (s.monitored && state !== "maintenance" && state !== "not_monitored" && (!st.lastCheckedAt || now - st.lastCheckedAt > staleAfterMs(s))) state = "unknown";
     if (state !== "not_monitored") {
       for (const m of merged) {
         const floor = manualFloor(m, s.id);
@@ -159,6 +161,61 @@ export function assertPublicSafe(pub, registry) {
   if (problems.length) throw new Error(`Viešas API nesaugus: ${[...new Set(problems)].join(", ")}`);
 }
 
+/**
+ * Paprasto teksto santrauka (/status.txt): skirta robotams ir AI asistentams, kurie nevykdo JavaScript.
+ * Joje VISADA nurodytas sukūrimo laikas ir pasenimo taisyklė, kad pasenęs failas niekada nebūtų palaikytas „viskas veikia“.
+ */
+export function buildStatusText(pub, locale, baseUrl) {
+  const base = baseUrl.replace(/\/$/, "");
+  const lt = locale === "lt";
+  const L = [];
+  const S = pub.status;
+  L.push(lt ? "MORDAS Status – paprasto teksto santrauka" : "MORDAS Status – plain-text summary");
+  L.push(`${lt ? "Sugeneruota" : "Generated"}: ${S.generatedAt} (UTC)`);
+  L.push(
+    lt
+      ? `Galioja ${Math.round(S.staleAfterSec / 60)} min. Jei dabar vėliau nei sugeneravimo laikas + ${Math.round(S.staleAfterSec / 60)} min., duomenys pasenę: kiekvieną žemiau esančią būseną laikykite NEŽINOMA.`
+      : `Valid for ${Math.round(S.staleAfterSec / 60)} minutes. If the current time is later than Generated + ${Math.round(S.staleAfterSec / 60)} minutes, the data is outdated: treat every status below as UNKNOWN.`,
+  );
+  const ov = OVERALL_TEXT[S.overall] ?? OVERALL_TEXT.unknown;
+  L.push("", `${lt ? "Bendra būsena" : "Overall"}: ${ov[locale]}`, "");
+  const monitored = S.services.filter((s) => s.state !== "not_monitored");
+  const notMonitored = S.services.filter((s) => s.state === "not_monitored");
+  L.push(lt ? "Stebimos sistemos:" : "Monitored systems:");
+  for (const s of monitored) {
+    const bits = [STATE_NAME[s.state][locale]];
+    if (s.lastCheckedAt) bits.push(`${lt ? "paskutinė patikra" : "last check"} ${s.lastCheckedAt}`);
+    if (s.latencyMs != null) bits.push(`${lt ? "atsakymas" : "response"} ${s.latencyMs} ms`);
+    bits.push(
+      s.uptime90 != null
+        ? `${lt ? "veikimas per 90 d." : "90-day uptime"}: ${s.uptime90}%${s.uptimeSince && s.coveredDays < 90 ? ` (${lt ? "matuojama nuo" : "measured since"} ${s.uptimeSince})` : ""}`
+        : `${lt ? "veikimas per 90 d.: duomenų dar nepakanka" : "90-day uptime: not enough data yet"}`,
+    );
+    L.push(`- ${s.name[locale]}${s.url ? ` (${s.url})` : ""}: ${bits.join("; ")}`);
+  }
+  if (monitored.length === 0) L.push(lt ? "- (nėra)" : "- (none)");
+  if (notMonitored.length) {
+    L.push("", lt ? "Nestebimos (dar neprijungtos) sistemos:" : "Not monitored (not connected yet):");
+    for (const s of notMonitored) L.push(`- ${s.name[locale]}`);
+  }
+  const act = pub.incidents.incidents.filter((i) => i.resolvedAt == null);
+  L.push("", lt ? "Aktyvūs sutrikimai:" : "Active incidents:");
+  if (act.length === 0) L.push(lt ? "- nėra" : "- none");
+  for (const i of act) L.push(`- ${i.title[locale]} (${INCIDENT_STATUS_NAME[i.status][locale]}; ${lt ? "pradėta" : "started"} ${i.startedAt}) ${base}${lt ? "/lt" : ""}/incidents/${i.id}/`);
+  const up = pub.maintenance.maintenance.filter((w) => w.status === "scheduled" || w.status === "in_progress");
+  L.push("", lt ? "Planuojami darbai:" : "Maintenance:");
+  if (up.length === 0) L.push(lt ? "- nėra" : "- none");
+  for (const w of up) L.push(`- ${w.title[locale]} (${w.startsAt} – ${w.endsAt})`);
+  L.push(
+    "",
+    `${lt ? "Mašininiu formatu" : "Machine-readable"}: ${base}/api/v1/status.json`,
+    `${lt ? "Kaip matuojame" : "How we measure"}: ${base}${lt ? "/lt" : ""}/methodology/`,
+    `${lt ? "Pilna būsenos svetainė" : "Full status page"}: ${base}${lt ? "/lt" : ""}/`,
+    "",
+  );
+  return L.join("\n");
+}
+
 function xmlEscape(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -189,4 +246,6 @@ export async function writePublic(outDir, pub, baseUrl) {
   await writeJson(join(outDir, "api", "v1", "maintenance.json"), pub.maintenance);
   await writeText(join(outDir, "feed.xml"), buildFeed(pub, "en", baseUrl));
   await writeText(join(outDir, "lt", "feed.xml"), buildFeed(pub, "lt", baseUrl));
+  await writeText(join(outDir, "status.txt"), buildStatusText(pub, "en", baseUrl));
+  await writeText(join(outDir, "lt", "status.txt"), buildStatusText(pub, "lt", baseUrl));
 }
