@@ -1,0 +1,104 @@
+# MORDAS Status
+
+> MORDAS Status is the public page that shows whether MORDAS websites and applications (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab) are working, based on automated checks made from outside the monitored systems.
+> MORDAS Status – vieša svetainė, rodanti, ar veikia MORDAS svetainės ir programos (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab) pagal automatines patikras iš už stebimų sistemų ribų.
+
+Languages / Kalbos: en (https://status.mordas.lt/), lt (https://status.mordas.lt/lt/). Check interval: about every 5 minutes.
+
+# English
+
+## How to get the current status (important)
+
+The live status changes every few minutes and is not part of this file or of the static HTML. Get it from:
+- https://status.mordas.lt/api/v1/status.json – JSON (status, services, 90-day uptime)
+- https://status.mordas.lt/status.txt – plain text
+- https://status.mordas.lt/feed.xml – RSS (incidents and maintenance)
+- https://status.mordas.lt/api/v1/incidents.json, https://status.mordas.lt/api/v1/history.json, https://status.mordas.lt/api/v1/maintenance.json
+Always check `generatedAt` (in status.txt: “Generated”). The data is valid for 15 minutes; if it is older, treat the status as UNKNOWN, not as working.
+
+“Operational” means the public address responded correctly and fast enough; deeper functions (sign-in, AI answers) are not measured yet.
+
+## Systems
+
+- [MORDAS Website](https://mordas.lt) – Company website mordas.lt (monitored about every 5 minutes)
+- [ACTNORTH Website](https://actnorth.com) – Public website actnorth.com (monitored about every 5 minutes)
+- [ACTNORTH Platform](https://app.actnorth.com) – Application at app.actnorth.com (monitored about every 5 minutes)
+- [MORDAS Lab](https://lab.mordas.lt) – Product laboratory lab.mordas.lt (monitored about every 5 minutes)
+- MORDAS Docs – Documentation at docs.mordas.lt (not monitored yet)
+- [SavivaldaPro](https://savivaldapro.lt) – Public sector platform savivaldapro.lt (monitored about every 5 minutes)
+- MORDAS Public API – Public programming interface (not monitored yet)
+- ACTNORTH Authentication – Sign-in and access (not monitored yet)
+- ACTNORTH Intelligence Engine – AI model gateway (not monitored yet)
+- ACTNORTH Organization Memory – Organisation knowledge store (not monitored yet)
+- ACTNORTH Integrations – Connections to external systems (not monitored yet)
+
+## Statuses
+
+- Operational: Responding normally.
+- Degraded Performance: Reachable, but slower than usual.
+- Partial Outage: Some functions or checks are failing.
+- Major Outage: Not reachable.
+- Under Maintenance: Planned maintenance in progress.
+- Unknown: No recent measurement, so we cannot say.
+- Not Monitored: Not connected to monitoring yet.
+
+## Pages
+
+- [Status](https://status.mordas.lt/)
+- [History](https://status.mordas.lt/history/)
+- [How we measure](https://status.mordas.lt/methodology/)
+- [Subscribe](https://status.mordas.lt/subscribe/)
+- [Privacy notice](https://status.mordas.lt/privacy/)
+
+## Operator
+
+MB „Mordas“, Taikos g. 111-22, LT-05203 Vilnius, LT. Company code: 308192737. info@mordas.lt. https://mordas.lt/
+
+# Lietuviškai
+
+## Kaip gauti dabartinę būseną (svarbu)
+
+Gyva būsena keičiasi kas kelias minutes ir nėra šio failo ar statinio HTML dalis. Gaukite ją iš:
+- https://status.mordas.lt/api/v1/status.json – JSON (būsena, paslaugos, veikimas per 90 d.)
+- https://status.mordas.lt/lt/status.txt – paprastas tekstas
+- https://status.mordas.lt/lt/feed.xml – RSS (sutrikimai ir planuojami darbai)
+- https://status.mordas.lt/api/v1/incidents.json, https://status.mordas.lt/api/v1/history.json, https://status.mordas.lt/api/v1/maintenance.json
+Visada patikrinkite `generatedAt` (status.txt – „Sugeneruota“). Duomenys galioja 15 min.; jei jie senesni, laikykite būseną NEŽINOMA, o ne „veikia“.
+
+„Veikia“ reiškia, kad viešas adresas atsakė teisingai ir pakankamai greitai; gilesnės funkcijos (prisijungimas, AI atsakymai) kol kas nematuojamos.
+
+## Sistemos
+
+- [MORDAS svetainė](https://mordas.lt) – Įmonės svetainė mordas.lt (stebima maždaug kas 5 min.)
+- [ACTNORTH svetainė](https://actnorth.com) – Vieša svetainė actnorth.com (stebima maždaug kas 5 min.)
+- [ACTNORTH platforma](https://app.actnorth.com) – Programa app.actnorth.com (stebima maždaug kas 5 min.)
+- [MORDAS Lab](https://lab.mordas.lt) – Produktų laboratorija lab.mordas.lt (stebima maždaug kas 5 min.)
+- MORDAS dokumentacija – Dokumentacija docs.mordas.lt (dar nestebima)
+- [SavivaldaPro](https://savivaldapro.lt) – Viešojo sektoriaus platforma savivaldapro.lt (stebima maždaug kas 5 min.)
+- MORDAS viešoji API – Vieša programavimo sąsaja (dar nestebima)
+- ACTNORTH autentifikacija – Prisijungimas ir prieiga (dar nestebima)
+- ACTNORTH intelekto variklis – AI modelių prieiga (dar nestebima)
+- ACTNORTH organizacijos atmintis – Organizacijos žinių saugykla (dar nestebima)
+- ACTNORTH integracijos – Ryšiai su išorinėmis sistemomis (dar nestebima)
+
+## Būsenos
+
+- Veikia: Atsako įprastai.
+- Sulėtėjęs veikimas: Pasiekiama, bet lėčiau nei įprastai.
+- Dalinis sutrikimas: Dalis funkcijų ar patikrų nepavyksta.
+- Didelis sutrikimas: Nepasiekiama.
+- Techninė priežiūra: Vyksta planuota priežiūra.
+- Nežinoma: Nėra naujų matavimų, todėl negalime pasakyti.
+- Nestebima: Dar neprijungta prie stebėsenos.
+
+## Puslapiai
+
+- [Būsena](https://status.mordas.lt/lt/)
+- [Istorija](https://status.mordas.lt/lt/history/)
+- [Kaip matuojame](https://status.mordas.lt/lt/methodology/)
+- [Prenumeruoti](https://status.mordas.lt/lt/subscribe/)
+- [Privatumo pranešimas](https://status.mordas.lt/lt/privacy/)
+
+## Operatorius
+
+MB „Mordas“, Taikos g. 111-22, LT-05203 Vilnius, LT. Įmonės kodas: 308192737. info@mordas.lt. https://mordas.lt/

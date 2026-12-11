@@ -5,4 +5,88 @@ Disallow: /subscribe/unsubscribe/
 Disallow: /lt/subscribe/confirm/
 Disallow: /lt/subscribe/unsubscribe/
 
+User-Agent: GPTBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Claude-SearchBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Claude-User
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Perplexity-User
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
+User-Agent: CCBot
+Allow: /
+Disallow: /subscribe/confirm/
+Disallow: /subscribe/unsubscribe/
+Disallow: /lt/subscribe/confirm/
+Disallow: /lt/subscribe/unsubscribe/
+
 Sitemap: https://status.mordas.lt/sitemap.xml

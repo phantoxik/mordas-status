@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/2h86dk84plqye.css","style"]
+:HL["/_next/static/chunks/3goal1h3q2s2v.css","style"]
 :HL["/logo/mordas-zodinis-tamsiam.svg","image"]
 :HL["/logo/mordas-simbolis.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"G0VlyozDjBb9iWmed1HK3","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"UXagPjzfSxcNKgQi2NWLl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

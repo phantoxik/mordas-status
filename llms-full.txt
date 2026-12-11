@@ -1,0 +1,232 @@
+# MORDAS Status
+
+> MORDAS Status is the public page that shows whether MORDAS websites and applications (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab) are working, based on automated checks made from outside the monitored systems.
+> MORDAS Status – vieša svetainė, rodanti, ar veikia MORDAS svetainės ir programos (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab) pagal automatines patikras iš už stebimų sistemų ribų.
+
+Languages / Kalbos: en (https://status.mordas.lt/), lt (https://status.mordas.lt/lt/). Check interval: about every 5 minutes.
+
+# English
+
+## How to get the current status (important)
+
+The live status changes every few minutes and is not part of this file or of the static HTML. Get it from:
+- https://status.mordas.lt/api/v1/status.json – JSON (status, services, 90-day uptime)
+- https://status.mordas.lt/status.txt – plain text
+- https://status.mordas.lt/feed.xml – RSS (incidents and maintenance)
+- https://status.mordas.lt/api/v1/incidents.json, https://status.mordas.lt/api/v1/history.json, https://status.mordas.lt/api/v1/maintenance.json
+Always check `generatedAt` (in status.txt: “Generated”). The data is valid for 15 minutes; if it is older, treat the status as UNKNOWN, not as working.
+
+“Operational” means the public address responded correctly and fast enough; deeper functions (sign-in, AI answers) are not measured yet.
+
+## Systems
+
+- [MORDAS Website](https://mordas.lt) – Company website mordas.lt (monitored about every 5 minutes)
+- [ACTNORTH Website](https://actnorth.com) – Public website actnorth.com (monitored about every 5 minutes)
+- [ACTNORTH Platform](https://app.actnorth.com) – Application at app.actnorth.com (monitored about every 5 minutes)
+- [MORDAS Lab](https://lab.mordas.lt) – Product laboratory lab.mordas.lt (monitored about every 5 minutes)
+- MORDAS Docs – Documentation at docs.mordas.lt (not monitored yet)
+- [SavivaldaPro](https://savivaldapro.lt) – Public sector platform savivaldapro.lt (monitored about every 5 minutes)
+- MORDAS Public API – Public programming interface (not monitored yet)
+- ACTNORTH Authentication – Sign-in and access (not monitored yet)
+- ACTNORTH Intelligence Engine – AI model gateway (not monitored yet)
+- ACTNORTH Organization Memory – Organisation knowledge store (not monitored yet)
+- ACTNORTH Integrations – Connections to external systems (not monitored yet)
+
+## Statuses
+
+- Operational: Responding normally.
+- Degraded Performance: Reachable, but slower than usual.
+- Partial Outage: Some functions or checks are failing.
+- Major Outage: Not reachable.
+- Under Maintenance: Planned maintenance in progress.
+- Unknown: No recent measurement, so we cannot say.
+- Not Monitored: Not connected to monitoring yet.
+
+## Pages
+
+- [Status](https://status.mordas.lt/)
+- [History](https://status.mordas.lt/history/)
+- [How we measure](https://status.mordas.lt/methodology/)
+- [Subscribe](https://status.mordas.lt/subscribe/)
+- [Privacy notice](https://status.mordas.lt/privacy/)
+
+## How we measure
+
+### Automated checks
+
+Every few minutes an automated probe opens each monitored address over HTTPS the way a visitor would, and records whether it answered correctly and how fast. A failed check is retried right away before it counts as failed.
+
+### When a status changes
+
+A single failed check does not change the public status. Two consecutive failed rounds are needed to confirm a problem, and two consecutive successful rounds to confirm recovery. This avoids false alarms.
+
+### Statuses
+
+Operational: responding normally. Degraded Performance: reachable but consistently slow. Partial Outage: some checks fail or fail intermittently. Major Outage: not reachable. Under Maintenance: a planned window is in progress. Unknown: no recent measurement. Not Monitored: not connected to monitoring yet.
+
+### Unknown is not Operational
+
+If measurements stop arriving or become outdated, the affected systems turn to Unknown. If the page itself cannot load fresh data, it says so and shows every system as Unknown. We never show green without a recent measurement.
+
+### 90-day uptime
+
+Uptime is the share of successful checks over the last 90 days. Days without enough measurements are shown grey and are not counted. A system measured for only a few days shows the date measurement started instead of a 90-day figure. Planned maintenance is excluded.
+
+### Incidents
+
+Incidents are opened automatically from confirmed problems and closed automatically after confirmed recovery. Our team adds the cause and resolution afterwards. Security-sensitive details are not published.
+
+### Independence
+
+The status page and the checks are designed to run separately from the systems they watch, so a failure of a monitored system cannot take this page down.
+
+## FAQ
+
+### What is MORDAS Status?
+
+MORDAS Status is the public page that shows whether MORDAS websites and applications are working. It is built from automated checks made from outside the monitored systems, not from manual updates.
+
+### Is ACTNORTH, SavivaldaPro or mordas.lt down right now?
+
+Look at the status banner at the top of this page: it is loaded live and refreshes every minute. The same information is available for programs at /api/v1/status.json and as plain text at /status.txt. Both state when they were generated; if that time is older than 15 minutes, the data is outdated and the status must be treated as unknown.
+
+### Which systems are monitored?
+
+Currently monitored: MORDAS Website, ACTNORTH Website, ACTNORTH Platform, MORDAS Lab and SavivaldaPro. These are not connected to monitoring yet and are shown as Not Monitored: MORDAS Docs, MORDAS Public API, ACTNORTH Authentication, ACTNORTH Intelligence Engine, ACTNORTH Organization Memory and ACTNORTH Integrations.
+
+### How often are systems checked?
+
+About every 5 minutes. A failed check is retried at once. Two failed rounds in a row confirm a problem, and two successful rounds in a row confirm recovery.
+
+### What do the statuses mean?
+
+Operational: responding normally. Degraded Performance: reachable but consistently slow. Partial Outage: some checks fail. Major Outage: not reachable. Under Maintenance: a planned window is in progress. Unknown: no recent measurement. Not Monitored: not connected to monitoring yet.
+
+### Does Operational mean every feature works?
+
+No. It means the public address responded correctly and fast enough. Deeper functions such as sign-in or AI answers are not measured yet.
+
+### How can I get notified about disruptions?
+
+Email notices are not open yet. Meanwhile follow the RSS feed (/feed.xml) or read the JSON API.
+
+### Is there an API?
+
+Yes. It is free, read-only JSON with no key: /api/v1/status.json, /api/v1/history.json, /api/v1/incidents.json and /api/v1/maintenance.json.
+
+## Operator
+
+MB „Mordas“, Taikos g. 111-22, LT-05203 Vilnius, LT. Company code: 308192737. info@mordas.lt. https://mordas.lt/
+
+# Lietuviškai
+
+## Kaip gauti dabartinę būseną (svarbu)
+
+Gyva būsena keičiasi kas kelias minutes ir nėra šio failo ar statinio HTML dalis. Gaukite ją iš:
+- https://status.mordas.lt/api/v1/status.json – JSON (būsena, paslaugos, veikimas per 90 d.)
+- https://status.mordas.lt/lt/status.txt – paprastas tekstas
+- https://status.mordas.lt/lt/feed.xml – RSS (sutrikimai ir planuojami darbai)
+- https://status.mordas.lt/api/v1/incidents.json, https://status.mordas.lt/api/v1/history.json, https://status.mordas.lt/api/v1/maintenance.json
+Visada patikrinkite `generatedAt` (status.txt – „Sugeneruota“). Duomenys galioja 15 min.; jei jie senesni, laikykite būseną NEŽINOMA, o ne „veikia“.
+
+„Veikia“ reiškia, kad viešas adresas atsakė teisingai ir pakankamai greitai; gilesnės funkcijos (prisijungimas, AI atsakymai) kol kas nematuojamos.
+
+## Sistemos
+
+- [MORDAS svetainė](https://mordas.lt) – Įmonės svetainė mordas.lt (stebima maždaug kas 5 min.)
+- [ACTNORTH svetainė](https://actnorth.com) – Vieša svetainė actnorth.com (stebima maždaug kas 5 min.)
+- [ACTNORTH platforma](https://app.actnorth.com) – Programa app.actnorth.com (stebima maždaug kas 5 min.)
+- [MORDAS Lab](https://lab.mordas.lt) – Produktų laboratorija lab.mordas.lt (stebima maždaug kas 5 min.)
+- MORDAS dokumentacija – Dokumentacija docs.mordas.lt (dar nestebima)
+- [SavivaldaPro](https://savivaldapro.lt) – Viešojo sektoriaus platforma savivaldapro.lt (stebima maždaug kas 5 min.)
+- MORDAS viešoji API – Vieša programavimo sąsaja (dar nestebima)
+- ACTNORTH autentifikacija – Prisijungimas ir prieiga (dar nestebima)
+- ACTNORTH intelekto variklis – AI modelių prieiga (dar nestebima)
+- ACTNORTH organizacijos atmintis – Organizacijos žinių saugykla (dar nestebima)
+- ACTNORTH integracijos – Ryšiai su išorinėmis sistemomis (dar nestebima)
+
+## Būsenos
+
+- Veikia: Atsako įprastai.
+- Sulėtėjęs veikimas: Pasiekiama, bet lėčiau nei įprastai.
+- Dalinis sutrikimas: Dalis funkcijų ar patikrų nepavyksta.
+- Didelis sutrikimas: Nepasiekiama.
+- Techninė priežiūra: Vyksta planuota priežiūra.
+- Nežinoma: Nėra naujų matavimų, todėl negalime pasakyti.
+- Nestebima: Dar neprijungta prie stebėsenos.
+
+## Puslapiai
+
+- [Būsena](https://status.mordas.lt/lt/)
+- [Istorija](https://status.mordas.lt/lt/history/)
+- [Kaip matuojame](https://status.mordas.lt/lt/methodology/)
+- [Prenumeruoti](https://status.mordas.lt/lt/subscribe/)
+- [Privatumo pranešimas](https://status.mordas.lt/lt/privacy/)
+
+## Kaip matuojame
+
+### Automatinės patikros
+
+Kas kelias minutes automatinis tikrintuvas atidaro kiekvieną stebimą adresą per HTTPS taip, kaip tai darytų lankytojas, ir užfiksuoja, ar atsakė teisingai ir kaip greitai. Nepavykusi patikra iškart kartojama, kol laikoma nepavykusia.
+
+### Kada keičiasi būsena
+
+Vienas nepavykęs patikrinimas viešos būsenos nekeičia. Sutrikimui patvirtinti reikia dviejų nepavykusių ciklų iš eilės, o atsigavimui – dviejų sėkmingų. Taip išvengiama klaidingų pranešimų.
+
+### Būsenos
+
+Veikia: atsako įprastai. Sulėtėjęs veikimas: pasiekiama, bet nuolat lėta. Dalinis sutrikimas: dalis patikrų nepavyksta arba nepavyksta protarpiais. Didelis sutrikimas: nepasiekiama. Techninė priežiūra: vyksta planuotas langas. Nežinoma: nėra naujų matavimų. Nestebima: dar neprijungta prie stebėsenos.
+
+### „Nežinoma“ nėra „Veikia“
+
+Jei matavimai nustoja ateiti arba pasensta, paveiktos sistemos tampa „Nežinoma“. Jei pats puslapis negali įkelti šviežių duomenų, jis tai pasako ir rodo visas sistemas kaip „Nežinoma“. Žalios spalvos be naujo matavimo nerodome.
+
+### Veikimas per 90 dienų
+
+Rodiklis – sėkmingų patikrų dalis per paskutines 90 dienų. Dienos be pakankamai matavimų rodomos pilkos ir neskaičiuojamos. Sistemai, matuojamai tik kelias dienas, vietoj 90 dienų skaičiaus rodoma matavimo pradžios data. Planuota priežiūra neįskaičiuojama.
+
+### Sutrikimai
+
+Sutrikimai atidaromi automatiškai iš patvirtintų problemų ir uždaromi automatiškai po patvirtinto atsigavimo. Priežastį ir sprendimą vėliau aprašo mūsų komanda. Saugumui jautrios detalės neskelbiamos.
+
+### Nepriklausomumas
+
+Būsenos puslapis ir patikros kuriami veikti atskirai nuo stebimų sistemų, kad stebimos sistemos gedimas negalėtų išjungti šio puslapio.
+
+## Dažni klausimai
+
+### Kas yra MORDAS Status?
+
+MORDAS Status – vieša svetainė, rodanti, ar veikia MORDAS svetainės ir programos. Ji sudaryta iš automatinių patikrų, atliekamų iš už stebimų sistemų ribų, o ne iš rankiniu būdu įvedamų pranešimų.
+
+### Ar ACTNORTH, SavivaldaPro arba mordas.lt dabar neveikia?
+
+Žiūrėkite būsenos juostą puslapio viršuje: ji įkeliama gyvai ir atsinaujina kas minutę. Ta pati informacija programoms pateikiama adresu /api/v1/status.json, o paprastu tekstu – /status.txt. Abiejuose nurodytas sugeneravimo laikas; jei jis senesnis nei 15 minučių, duomenys pasenę ir būseną reikia laikyti nežinoma.
+
+### Kurios sistemos stebimos?
+
+Šiuo metu stebimos: MORDAS svetainė, ACTNORTH svetainė, ACTNORTH platforma, MORDAS Lab ir SavivaldaPro. Šios sistemos dar neprijungtos prie stebėsenos ir rodomos kaip „Nestebima“: MORDAS dokumentacija, MORDAS viešoji API, ACTNORTH autentifikacija, ACTNORTH intelekto variklis, ACTNORTH organizacijos atmintis ir ACTNORTH integracijos.
+
+### Kaip dažnai sistemos tikrinamos?
+
+Maždaug kas 5 min. Nepavykusi patikra iškart kartojama. Sutrikimui patvirtinti reikia dviejų nepavykusių ciklų iš eilės, o atsigavimui – dviejų sėkmingų.
+
+### Ką reiškia būsenos?
+
+Veikia – atsako įprastai. Sulėtėjęs veikimas – pasiekiama, bet nuolat lėta. Dalinis sutrikimas – dalis patikrų nepavyksta. Didelis sutrikimas – nepasiekiama. Techninė priežiūra – vyksta planuotas langas. Nežinoma – nėra naujų matavimų. Nestebima – sistema dar neprijungta prie stebėsenos.
+
+### Ar „Veikia“ reiškia, kad veikia visos funkcijos?
+
+Ne. Tai reiškia, kad viešas adresas atsakė teisingai ir pakankamai greitai. Gilesnės funkcijos, pavyzdžiui, prisijungimas ar AI atsakymai, kol kas nematuojamos.
+
+### Kaip gauti pranešimus apie sutrikimus?
+
+El. pašto pranešimai dar neatidaryti. Kol kas sekite RSS kanalą (/lt/feed.xml) arba skaitykite JSON API.
+
+### Ar yra API?
+
+Taip. Nemokamas, tik skaitymo JSON be rakto: /api/v1/status.json, /api/v1/history.json, /api/v1/incidents.json ir /api/v1/maintenance.json.
+
+## Operatorius
+
+MB „Mordas“, Taikos g. 111-22, LT-05203 Vilnius, LT. Įmonės kodas: 308192737. info@mordas.lt. https://mordas.lt/
