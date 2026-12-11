@@ -1,15 +1,15 @@
 MORDAS Status – paprasto teksto santrauka
-Sugeneruota: 2026-12-11T00:31:06.790Z (UTC)
+Sugeneruota: 2026-12-11T00:36:15.831Z (UTC)
 Galioja 15 min. Jei dabar vėliau nei sugeneravimo laikas + 15 min., duomenys pasenę: kiekvieną žemiau esančią būseną laikykite NEŽINOMA.
 
 Bendra būsena: Visos sistemos veikia
 
 Stebimos sistemos:
-- MORDAS svetainė (https://mordas.lt): Veikia; paskutinė patikra 2026-12-11T00:31:06.790Z; atsakymas 429 ms; veikimas per 90 d.: duomenų dar nepakanka
-- ACTNORTH svetainė (https://actnorth.com): Veikia; paskutinė patikra 2026-12-11T00:31:06.790Z; atsakymas 474 ms; veikimas per 90 d.: duomenų dar nepakanka
-- ACTNORTH platforma (https://app.actnorth.com): Veikia; paskutinė patikra 2026-12-11T00:31:06.790Z; atsakymas 283 ms; veikimas per 90 d.: duomenų dar nepakanka
-- MORDAS Lab (https://lab.mordas.lt): Veikia; paskutinė patikra 2026-12-11T00:31:06.790Z; atsakymas 395 ms; veikimas per 90 d.: duomenų dar nepakanka
-- SavivaldaPro (https://savivaldapro.lt): Veikia; paskutinė patikra 2026-12-11T00:31:06.790Z; atsakymas 500 ms; veikimas per 90 d.: duomenų dar nepakanka
+- MORDAS svetainė (https://mordas.lt): Veikia; paskutinė patikra 2026-12-11T00:36:15.831Z; atsakymas 757 ms; veikimas per 90 d.: duomenų dar nepakanka
+- ACTNORTH svetainė (https://actnorth.com): Veikia; paskutinė patikra 2026-12-11T00:36:15.831Z; atsakymas 683 ms; veikimas per 90 d.: duomenų dar nepakanka
+- ACTNORTH platforma (https://app.actnorth.com): Veikia; paskutinė patikra 2026-12-11T00:36:15.831Z; atsakymas 431 ms; veikimas per 90 d.: duomenų dar nepakanka
+- MORDAS Lab (https://lab.mordas.lt): Veikia; paskutinė patikra 2026-12-11T00:36:15.831Z; atsakymas 503 ms; veikimas per 90 d.: duomenų dar nepakanka
+- SavivaldaPro (https://savivaldapro.lt): Veikia; paskutinė patikra 2026-12-11T00:36:15.831Z; atsakymas 680 ms; veikimas per 90 d.: duomenų dar nepakanka
 
 Nestebimos (dar neprijungtos) sistemos:
 - MORDAS dokumentacija
