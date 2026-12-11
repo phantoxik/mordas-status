@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "final": false,
+  "final": true,
   "services": {
     "mordas-website": {
       "samples": 2,
