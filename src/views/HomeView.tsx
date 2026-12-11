@@ -3,7 +3,7 @@ import { StatusBoard } from "@/components/StatusBoard";
 import { ArrowUpRight, Container, Dot, eyebrowClass, glassClass, PrimaryLink } from "@/components/ui";
 import { buildFaq } from "@/content/faq";
 import { getDict } from "@/content/i18n";
-import { pagePath, site, type Locale } from "@/content/site";
+import { pagePath, site, subscribeApi, type Locale } from "@/content/site";
 import { registryGroups, registryServices } from "@/lib/registry";
 
 export const ORG_ID = `${site.mordasUrl}/#organization`;
@@ -63,9 +63,9 @@ export function HomeView({ locale }: { locale: Locale }) {
         <section aria-labelledby="sub-title" className={`${glassClass} mt-6 flex flex-col gap-6 p-6 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:p-9`}>
           <div className="max-w-xl">
             <h2 id="sub-title" className="text-2xl sm:text-3xl">
-              {d.home.subscribeTitle}
+              {subscribeApi ? d.home.subscribeTitle : d.home.followTitle}
             </h2>
-            <p className="mt-3 text-white/75">{d.home.subscribeText}</p>
+            <p className="mt-3 text-white/75">{subscribeApi ? d.home.subscribeText : d.home.followText}</p>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-[#AFC0FF]">
               <a href={rss} className="underline-offset-4 hover:underline">
                 {d.home.rss}
@@ -79,7 +79,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             </p>
           </div>
           <div className="shrink-0">
-            <PrimaryLink href={pagePath(locale, "subscribe")}>{d.home.subscribeCta}</PrimaryLink>
+            <PrimaryLink href={pagePath(locale, "subscribe")}>{subscribeApi ? d.home.subscribeCta : d.home.followCta}</PrimaryLink>
           </div>
         </section>
 

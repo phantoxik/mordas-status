@@ -55,6 +55,9 @@ const en = {
     homeDescription: "Live availability of MORDAS products (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab), measured by automated checks from outside the monitored systems. 90-day uptime, incident history and maintenance notices.",
   },
   home: {
+    followTitle: "Follow updates",
+    followText: "Follow disruptions and planned maintenance with the RSS feed or the JSON API. Email notices are not open yet.",
+    followCta: "How to follow updates",
     systemsTitle: "Monitored systems",
     systemsIntro: "Systems that are checked automatically, and systems that are not connected to monitoring yet. The live status of each is shown above.",
     monitoredEvery: "Checked automatically about every",
@@ -252,6 +255,9 @@ const lt: Dict = {
     homeDescription: "Gyva MORDAS produktų (mordas.lt, ACTNORTH, SavivaldaPro, MORDAS Lab) prieinamumo būsena, matuojama automatinėmis patikromis iš už stebimų sistemų ribų. Veikimas per 90 dienų, sutrikimų istorija ir planuojami darbai.",
   },
   home: {
+    followTitle: "Sekite atnaujinimus",
+    followText: "Sutrikimus ir planuojamus darbus galite sekti RSS kanalu arba JSON API. El. pašto pranešimai dar neatidaryti.",
+    followCta: "Kaip sekti atnaujinimus",
     systemsTitle: "Stebimos sistemos",
     systemsIntro: "Sistemos, kurios tikrinamos automatiškai, ir sistemos, kurios dar neprijungtos prie stebėsenos. Kiekvienos gyva būsena rodoma viršuje.",
     monitoredEvery: "Tikrinama automatiškai maždaug kas",

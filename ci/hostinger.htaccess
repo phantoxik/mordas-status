@@ -1,0 +1,51 @@
+# status.mordas.lt – statinė svetainė (Next.js export) Hostinger serveryje (LAIKINAS variantas, kol DNS neperkeltas į GitHub Pages).
+# Gyvi duomenys, RSS ir status.txt ateina iš GitHub Pages (nepriklausomai nuo šio serverio); čia tik puslapiai.
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Visada HTTPS ir be www
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://status.mordas.lt/$1 [L,R=301]
+
+  # Viešas API, RSS ir status.txt gyvena GitHub Pages
+  RewriteRule ^api/v1/([a-z]+\.json)$ https://phantoxik.github.io/mordas-status/api/v1/$1 [R=302,L]
+  RewriteRule ^feed\.xml$ https://phantoxik.github.io/mordas-status/feed.xml [R=302,L]
+  RewriteRule ^lt/feed\.xml$ https://phantoxik.github.io/mordas-status/lt/feed.xml [R=302,L]
+  RewriteRule ^status\.txt$ https://phantoxik.github.io/mordas-status/status.txt [R=302,L]
+  RewriteRule ^lt/status\.txt$ https://phantoxik.github.io/mordas-status/lt/status.txt [R=302,L]
+
+  # Galinis pasvirasis brūkšnys katalogams
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.*)$ /$1/ [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(svg|png|ico|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
