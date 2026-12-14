@@ -1,15 +1,15 @@
 MORDAS Status – plain-text summary
-Generated: 2026-12-13T11:21:09.028Z (UTC)
+Generated: 2026-12-14T02:36:18.751Z (UTC)
 Valid for 15 minutes. If the current time is later than Generated + 15 minutes, the data is outdated: treat every status below as UNKNOWN.
 
 Overall: All systems operational
 
 Monitored systems:
-- MORDAS Website (https://mordas.lt): Operational; last check 2026-12-13T11:21:09.028Z; response 1022 ms; 90-day uptime: not enough data yet
-- ACTNORTH Website (https://actnorth.com): Operational; last check 2026-12-13T11:21:09.028Z; response 896 ms; 90-day uptime: not enough data yet
-- ACTNORTH Platform (https://app.actnorth.com): Operational; last check 2026-12-13T11:21:09.028Z; response 413 ms; 90-day uptime: not enough data yet
-- MORDAS Lab (https://lab.mordas.lt): Operational; last check 2026-12-13T11:21:09.028Z; response 554 ms; 90-day uptime: not enough data yet
-- SavivaldaPro (https://savivaldapro.lt): Operational; last check 2026-12-13T11:21:09.028Z; response 580 ms; 90-day uptime: not enough data yet
+- MORDAS Website (https://mordas.lt): Operational; last check 2026-12-14T02:36:18.751Z; response 597 ms; 90-day uptime: not enough data yet
+- ACTNORTH Website (https://actnorth.com): Operational; last check 2026-12-14T02:36:18.751Z; response 623 ms; 90-day uptime: not enough data yet
+- ACTNORTH Platform (https://app.actnorth.com): Operational; last check 2026-12-14T02:36:18.751Z; response 474 ms; 90-day uptime: not enough data yet
+- MORDAS Lab (https://lab.mordas.lt): Operational; last check 2026-12-14T02:36:18.751Z; response 492 ms; 90-day uptime: not enough data yet
+- SavivaldaPro (https://savivaldapro.lt): Operational; last check 2026-12-14T02:36:18.751Z; response 632 ms; 90-day uptime: not enough data yet
 
 Not monitored (not connected yet):
 - MORDAS Docs
