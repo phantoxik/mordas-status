@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T11:49:54.086Z",
+  "generatedAt": "2026-12-18T17:12:04.222Z",
   "staleAfterSec": 900,
   "overall": "operational",
   "notMonitoredCount": 6,
   "vantages": [
     {
       "id": "github-actions",
-      "lastRunAt": "2026-12-18T11:49:54.086Z"
+      "lastRunAt": "2026-12-18T17:12:04.222Z"
     }
   ],
   "groups": [
@@ -68,9 +68,9 @@
         "en": "Operational",
         "lt": "Veikia"
       },
-      "lastCheckedAt": "2026-12-18T11:49:54.086Z",
+      "lastCheckedAt": "2026-12-18T17:12:04.222Z",
       "staleAfterSec": 960,
-      "latencyMs": 475,
+      "latencyMs": 530,
       "uptime90": null,
       "uptimeSince": null,
       "coveredDays": 0
@@ -92,9 +92,9 @@
         "en": "Operational",
         "lt": "Veikia"
       },
-      "lastCheckedAt": "2026-12-18T11:49:54.086Z",
+      "lastCheckedAt": "2026-12-18T17:12:04.222Z",
       "staleAfterSec": 960,
-      "latencyMs": 467,
+      "latencyMs": 361,
       "uptime90": null,
       "uptimeSince": null,
       "coveredDays": 0
@@ -116,9 +116,9 @@
         "en": "Operational",
         "lt": "Veikia"
       },
-      "lastCheckedAt": "2026-12-18T11:49:54.086Z",
+      "lastCheckedAt": "2026-12-18T17:12:04.222Z",
       "staleAfterSec": 960,
-      "latencyMs": 392,
+      "latencyMs": 318,
       "uptime90": null,
       "uptimeSince": null,
       "coveredDays": 0
@@ -140,9 +140,9 @@
         "en": "Operational",
         "lt": "Veikia"
       },
-      "lastCheckedAt": "2026-12-18T11:49:54.086Z",
+      "lastCheckedAt": "2026-12-18T17:12:04.222Z",
       "staleAfterSec": 960,
-      "latencyMs": 282,
+      "latencyMs": 289,
       "uptime90": null,
       "uptimeSince": null,
       "coveredDays": 0
@@ -188,9 +188,9 @@
         "en": "Operational",
         "lt": "Veikia"
       },
-      "lastCheckedAt": "2026-12-18T11:49:54.086Z",
+      "lastCheckedAt": "2026-12-18T17:12:04.222Z",
       "staleAfterSec": 960,
-      "latencyMs": 463,
+      "latencyMs": 271,
       "uptime90": null,
       "uptimeSince": null,
       "coveredDays": 0
