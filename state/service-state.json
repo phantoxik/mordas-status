@@ -1,11 +1,11 @@
 {
-  "updatedAt": 1797812462021,
+  "updatedAt": 1797833003866,
   "services": {
     "mordas-website": {
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1797812462021,
+      "lastCheckedAt": 1797833003866,
       "latencyMs": null,
       "failingSince": null
     },
@@ -13,7 +13,7 @@
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1797812462021,
+      "lastCheckedAt": 1797833003866,
       "latencyMs": null,
       "failingSince": null
     },
@@ -21,7 +21,7 @@
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1797812462021,
+      "lastCheckedAt": 1797833003866,
       "latencyMs": null,
       "failingSince": null
     },
@@ -29,7 +29,7 @@
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1797812462021,
+      "lastCheckedAt": 1797833003866,
       "latencyMs": null,
       "failingSince": null
     },
@@ -45,7 +45,7 @@
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1797812462021,
+      "lastCheckedAt": 1797833003866,
       "latencyMs": null,
       "failingSince": null
     },
