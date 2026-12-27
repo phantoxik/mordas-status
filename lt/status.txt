@@ -1,0 +1,30 @@
+MORDAS Status – paprasto teksto santrauka
+Sugeneruota: 2026-12-27T08:41:42.401Z (UTC)
+Galioja 15 min. Jei dabar vėliau nei sugeneravimo laikas + 15 min., duomenys pasenę: kiekvieną žemiau esančią būseną laikykite NEŽINOMA.
+
+Bendra būsena: Visos sistemos veikia
+
+Stebimos sistemos:
+- MORDAS svetainė (https://mordas.lt): Veikia; paskutinė patikra 2026-12-27T08:41:42.401Z; atsakymas 445 ms; veikimas per 90 d.: duomenų dar nepakanka
+- ACTNORTH svetainė (https://actnorth.com): Veikia; paskutinė patikra 2026-12-27T08:41:42.401Z; atsakymas 462 ms; veikimas per 90 d.: duomenų dar nepakanka
+- ACTNORTH platforma (https://app.actnorth.com): Veikia; paskutinė patikra 2026-12-27T08:41:42.401Z; atsakymas 470 ms; veikimas per 90 d.: duomenų dar nepakanka
+- MORDAS Lab (https://lab.mordas.lt): Veikia; paskutinė patikra 2026-12-27T08:41:42.401Z; atsakymas 819 ms; veikimas per 90 d.: duomenų dar nepakanka
+- SavivaldaPro (https://savivaldapro.lt): Veikia; paskutinė patikra 2026-12-27T08:41:42.401Z; atsakymas 1032 ms; veikimas per 90 d.: duomenų dar nepakanka
+
+Nestebimos (dar neprijungtos) sistemos:
+- MORDAS dokumentacija
+- MORDAS viešoji API
+- ACTNORTH autentifikacija
+- ACTNORTH intelekto variklis
+- ACTNORTH organizacijos atmintis
+- ACTNORTH integracijos
+
+Aktyvūs sutrikimai:
+- nėra
+
+Planuojami darbai:
+- nėra
+
+Mašininiu formatu: https://status.mordas.lt/api/v1/status.json
+Kaip matuojame: https://status.mordas.lt/lt/methodology/
+Pilna būsenos svetainė: https://status.mordas.lt/lt/
