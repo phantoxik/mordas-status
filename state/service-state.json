@@ -1,36 +1,36 @@
 {
-  "updatedAt": 1798530327607,
+  "updatedAt": 1798560020914,
   "services": {
     "mordas-website": {
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1798530327607,
-      "latencyMs": 484,
+      "lastCheckedAt": 1798560020914,
+      "latencyMs": 430,
       "failingSince": null
     },
     "actnorth-website": {
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1798530327607,
-      "latencyMs": 482,
+      "lastCheckedAt": 1798560020914,
+      "latencyMs": 404,
       "failingSince": null
     },
     "actnorth-platform": {
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1798530327607,
-      "latencyMs": 428,
+      "lastCheckedAt": 1798560020914,
+      "latencyMs": 372,
       "failingSince": null
     },
     "mordas-lab": {
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1798530327607,
-      "latencyMs": 622,
+      "lastCheckedAt": 1798560020914,
+      "latencyMs": 288,
       "failingSince": null
     },
     "mordas-docs": {
@@ -45,8 +45,8 @@
       "state": "operational",
       "since": 1796944534575,
       "reason": "ok",
-      "lastCheckedAt": 1798530327607,
-      "latencyMs": 966,
+      "lastCheckedAt": 1798560020914,
+      "latencyMs": 387,
       "failingSince": null
     },
     "mordas-public-api": {
