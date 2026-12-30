@@ -3,48 +3,48 @@
   "final": false,
   "services": {
     "mordas-website": {
-      "samples": 2,
-      "up": 2,
+      "samples": 3,
+      "up": 3,
       "slow": 0,
       "fail": 0,
       "maint": 0,
-      "p50": 1008,
+      "p50": 553,
       "p95": 1008
     },
     "actnorth-website": {
-      "samples": 2,
-      "up": 2,
+      "samples": 3,
+      "up": 3,
       "slow": 0,
       "fail": 0,
       "maint": 0,
-      "p50": 930,
+      "p50": 606,
       "p95": 930
     },
     "actnorth-platform": {
-      "samples": 2,
-      "up": 2,
+      "samples": 3,
+      "up": 3,
       "slow": 0,
       "fail": 0,
       "maint": 0,
-      "p50": 847,
+      "p50": 621,
       "p95": 847
     },
     "mordas-lab": {
-      "samples": 2,
-      "up": 2,
+      "samples": 3,
+      "up": 3,
       "slow": 0,
       "fail": 0,
       "maint": 0,
-      "p50": 689,
+      "p50": 517,
       "p95": 689
     },
     "savivaldapro": {
-      "samples": 2,
-      "up": 2,
+      "samples": 3,
+      "up": 3,
       "slow": 0,
       "fail": 0,
       "maint": 0,
-      "p50": 668,
+      "p50": 618,
       "p95": 668
     }
   }
